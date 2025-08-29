@@ -91,6 +91,43 @@ Para instalar este paquete, puedes usar tu gestor de paquetes habitual (por ejem
 Durante la instalación, aparecerá un **diálogo de configuración de PAM**.
 En ese momento, selecciona las opciones relacionadas con `faillock` para que el sistema aplique correctamente las políticas de bloqueo tras intentos fallidos.
 
+## Configuración del MFA
+
+Este paquete instala *libpam-google-authenticator*, que provee el programa *google-authenticator* y el módulo *pam_google_authenticator.so*.
+
+### Pasos para activar la autenticación en dos pasos (MFA)
+
+Cada usuario debe:
+
+1. **Generar un archivo de clave secreta** en su carpeta personal ejecutando con el comando:
+
+   `google-authenticator`
+
+   Se recomienda instalar `qrencode` para generar un QR escaneable en la propia terminal y facilitar la configuración en la app autenticadora.
+
+   Durante el proceso, el sistema mostrará:
+   - Un código QR (puedes escanearlo con tu app de autenticación).
+   - Una clave secreta (puedes introducirla manualmente en la app).
+   - Códigos de emergencia (guárdalos en un lugar seguro, son tu única forma de acceso si pierdes el móvil).
+
+   Además, el proceso te hará varias preguntas. Se recomienda responder de la siguiente forma:
+
+    - y → usar tokens basados en tiempo (TOTP).
+
+    - y → actualizar el archivo ~/.google_authenticator.
+
+    - y → deshabilitar múltiples usos del mismo código.
+
+    - n → mantener ventana de 30s (ajústalo solo si tienes problemas de sincronización de hora).
+
+    - y → habilitar rate-limiting.
+
+2. **Configurar la app autenticadora** en tu móvil:
+   - Instala una app como Google Authenticator FreeOTP, Aegis o Bitwarden .
+   - Escanea el QR o introduce la clave secreta manualmente.
+   - La app generará un código nuevo cada 30 segundos.
+
+
 ## 🔧 Requisitos
 
 - Distribuciones Linux basadas en Debian/Ubuntu
