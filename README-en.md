@@ -91,6 +91,38 @@ To install this package, you can use your usual package manager (for example `dp
 During installation, a **PAM configuration dialog** will appear.
 At that moment, select the options related to `faillock` so that the system correctly applies the blocking policies after failed attempts.
 
+## MFA Configuration
+
+This package installs *libpam-google-authenticator*, which provides the *google-authenticator* program and the *pam_google_authenticator.so* module.
+
+### Steps to enable two-factor authentication (MFA)
+
+Each user must:
+
+1. **Generate a secret key file** in their home directory by running:
+
+   `google-authenticator`
+
+   It is recommended to install `qrencode` to generate a scannable QR code directly in the terminal, making it easier to set up your authenticator app.
+
+   During the process, the system will display:
+   - A QR code (scan it with your authenticator app).
+   - A secret key (you can enter it manually in the app).
+   - Emergency codes (store them in a safe place; they are your only way to access if you lose your phone).
+
+   The process will also ask you several questions. It is recommended to answer as follows:
+
+    - y → use time-based tokens (TOTP).
+    - y → update the ~/.google_authenticator file.
+    - y → disallow multiple uses of the same code.
+    - n → keep the 30s window (only increase if you have time sync issues).
+    - y → enable rate-limiting.
+
+2. **Set up the authenticator app** on your phone:
+   - Install an app such as Google Authenticator, FreeOTP, Aegis, or Bitwarden.
+   - Scan the QR code or enter the secret key manually.
+   - The app will generate a new code every 30 seconds.
+
 ## 🔧 Requirements
 
 - Linux distributions based on Debian/Ubuntu

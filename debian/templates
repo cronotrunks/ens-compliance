@@ -1,0 +1,5 @@
+Template: ens-compliance/info
+Type: note
+_Description: Información importante
+ Este es un mensaje de información que el usuario debe leer
+ después de instalar este paquete. Pulse Aceptar para continuar.

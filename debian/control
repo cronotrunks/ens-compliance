@@ -10,9 +10,10 @@ Homepage: https://ens.ccn.cni.es/es/que-es-el-ens
 
 Package: ens-compliance
 Architecture: all
-Depends: ${misc:Depends}, ${shlibs:Depends}, clamav, clamav-daemon, clamav-freshclam, libpam-modules, systemd, policykit-1, zenity, lightdm | gdm3 | sddm, dconf-cli, coreutils, hdparm, nitrogen, sqlite3
+Pre-Depends: debconf (>= 0.5) | debconf-2.0
+Depends: ${misc:Depends}, ${shlibs:Depends}, clamav, clamav-daemon, clamav-freshclam, libpam-modules, systemd, policykit-1, zenity, lightdm | gdm3 | sddm, dconf-cli, coreutils, hdparm, nitrogen, sqlite3, libpam-google-authenticator
 Recommends: gnome-shell | kde-plasma-desktop | xfce4 | lxde
-Suggests: apparmor, aide, auditd
+Suggests: apparmor, aide, auditd, qrencode
 Description: ENS compliance configuration
  This package implements the technical measures required for
  compliance with the National Security Framework (ENS) on the system.

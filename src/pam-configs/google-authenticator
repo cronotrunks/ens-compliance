@@ -1,0 +1,6 @@
+Name: Google Authenticator MFA
+Default: yes
+Priority: 259
+Auth-Type: Primary
+Auth:
+        required pam_google_authenticator.so
